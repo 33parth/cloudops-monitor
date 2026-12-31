@@ -1,0 +1,30 @@
+
+services:
+  cloudops-monitor:
+    build: .
+    container_name: cloudops-monitor
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+  health-monitor:
+    image: ubuntu:24.04
+    container_name: cloudops-health-monitor
+    depends_on:
+      - cloudops-monitor
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./logs:/logs
+    environment:
+      LOG_DIR: /logs
+    command: >
+      bash -c "apt-get update -qq &&
+      apt-get install -y -qq curl procps &&
+      while true; do
+        bash /scripts/health_check.sh http://cloudops-monitor;
+        sleep 60;
+      done"
+    restart: unless-stopped
+

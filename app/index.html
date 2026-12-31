@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudOps Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">C</span><div><strong>CloudOps Monitor</strong><small>Infrastructure overview</small></div></div>
+    <div class="status-pill"><span class="pulse"></span> Demo environment</div>
+  </header>
+  <main class="container">
+    <section class="welcome"><div><p class="eyebrow">OPERATIONS / OVERVIEW</p><h1>System health at a glance</h1><p class="muted">A lightweight dashboard for monitoring a sample cloud workload.</p></div><div class="updated">Last checked <strong id="lastChecked">just now</strong></div></section>
+    <section class="cards" aria-label="Monitoring summary">
+      <article class="metric"><div class="metric-head"><span>Application status</span><span class="icon green">✓</span></div><strong class="metric-value" id="appStatus">Checking</strong><span class="metric-foot">Local demo endpoint</span></article>
+      <article class="metric"><div class="metric-head"><span>CPU usage</span><span class="icon blue">▥</span></div><strong class="metric-value">24<span class="unit">%</span></strong><span class="metric-foot">Sample metric</span></article>
+      <article class="metric"><div class="metric-head"><span>Memory usage</span><span class="icon purple">▤</span></div><strong class="metric-value">58<span class="unit">%</span></strong><span class="metric-foot">Sample metric</span></article>
+      <article class="metric"><div class="metric-head"><span>Disk usage</span><span class="icon orange">◫</span></div><strong class="metric-value">41<span class="unit">%</span></strong><span class="metric-foot">Sample metric</span></article>
+    </section>
+    <section class="panel-grid">
+      <article class="panel"><div class="panel-title"><div><p class="eyebrow">SERVICE</p><h2>Web application</h2></div><span class="tag success">Healthy</span></div><p class="muted">The dashboard is being served by Nginx inside a Docker container.</p><div class="service-row"><span class="dot"></span><span>HTTP service</span><strong>Running</strong></div><div class="service-row"><span class="dot"></span><span>Container runtime</span><strong>Docker</strong></div><div class="service-row"><span class="dot"></span><span>Deployment pipeline</span><strong>GitHub Actions</strong></div></article>
+      <article class="panel"><div class="panel-title"><div><p class="eyebrow">ACTIVITY</p><h2>Recent checks</h2></div><span class="tag">Demo data</span></div><div class="activity"><span class="activity-icon">✓</span><div><strong>Application check passed</strong><small>HTTP response received</small></div><time>Now</time></div><div class="activity"><span class="activity-icon">▣</span><div><strong>Container configuration loaded</strong><small>Docker setup detected</small></div><time>Setup</time></div><div class="activity"><span class="activity-icon">↻</span><div><strong>Monitoring scripts ready</strong><small>CPU, memory and disk checks</small></div><time>Setup</time></div></article>
+    </section>
+    <section class="notice"><strong>Project note</strong><p>CPU, memory and disk values on this page are illustrative demo metrics. For live host metrics, use the included Bash script and optionally publish metrics to Amazon CloudWatch.</p></section>
+    <footer>CloudOps Monitor <span>•</span> Learning project for cloud operations</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
